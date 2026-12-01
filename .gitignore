@@ -11,16 +11,12 @@ config.php
 process.php
 screenshot.php
 
-# Video recordings & large media
+# Raw forensic captures, disk/memory dumps & demo media (preserved locally only)
+projects/enterprise_threat_hunting_forensics/evidence/
 *.mp4
 *.mov
 *.avi
 *.mkv
-Video demo.zip
-vid demo.zip
-Video Demonstration.zip
-
-# Raw forensic dumps, packet captures & archives
 *.001
 *.img
 *.raw
@@ -31,17 +27,8 @@ Video Demonstration.zip
 *.zip
 *.rar
 
-# Raw university export & local legacy folders (kept locally on disk only)
+# Raw university export & old resume drafts (preserved locally only)
 rmit_all_submission/
-Assignmet_1/
-Assignment_2/
-Assignment_3/
-A3_s4083503/
-s4083503_A1/
-s4083503_Assignment_2/
-group_dev_roadrego/
-
-# Superseded old resume drafts
 kpsummer.pdf
 Karan_Patel_Resume.pdf
 karan patel_Resume.pdf

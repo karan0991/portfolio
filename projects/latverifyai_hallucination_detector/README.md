@@ -1,6 +1,6 @@
 # LLM Hallucination Detector (LATVerifyAI)
 
-> **RMIT University Capstone Project (`COSC2408`) for Industry Client `LatMatrix` (Team `VC-684`)**  
+> **RMIT University Industry Client Capstone for `LatMatrix` (4-Person Scrum Team)**  
 > 4-person Scrum team (equal 25% team share | 125 logged hours across 12 weekly sprints).  
 > Original team repository: `https://github.com/George-Jaison/LLM-Hallucination-Detector` *(portfolio copy sanitized of `.env` & Firebase service keys)*.
 
@@ -11,7 +11,7 @@ While the 4-person team collaborated end-to-end across architecture and delivery
 - **Authentication & Security Flows:** Integrated **Firebase Auth** (`frontend/src/firebase/config.ts`, `frontend/src/hooks/useOAuth.ts`) supporting email/password sign-in/sign-up, Google and GitHub OAuth, password reset flows (`signin/`, `signup/`, `forgot-password/`, `reset-password/`), custom auth error mapping (`constants/firebaseErrors.tsx`), and client-side input validation (`utils/validation.ts`).
 - **Next.js API Proxy & Firestore History:** Implemented authenticated Next.js API proxy routes (`lib/proxyHandler.ts`, `pages/api/history.ts`, `pages/api/feedback.ts`, `pages/api/usage/stats.ts`, `pages/api/subscription/*`, `pages/api/admin/users/*`) and user-scoped **Cloud Firestore** verification history views (`histories.tsx`).
 - **Stripe Billing & Admin Dashboard:** Built the tiered subscription pricing interface (`pricing/index.tsx`) with **Stripe** checkout/portal integration (`lib/subscription.ts`, `hooks/useSubscription.ts`), multi-currency context switching (`contexts/CurrencyContext.tsx`), feedback flows (`feedback.tsx`), and the **Admin** dashboard (`admin/index.tsx`) for managing `free` / `pro` / `enterprise` user quotas.
-- **Documentation, Cloud Evaluation & Backend Support:** Co-authored the `VC-684` Project Charter and API documentation, conducted AWS vs. GCP vs. Azure deployment cost comparisons, and provided supporting assistance on the FastAPI backend.
+- **Documentation, Cloud Evaluation & Backend Support:** Co-authored the Project Charter and API documentation, conducted AWS vs. GCP vs. Azure deployment cost comparisons, and provided supporting assistance on the FastAPI backend.
 
 ---
 

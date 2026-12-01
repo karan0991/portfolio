@@ -1,10 +1,10 @@
 # Colon Histopathology Cell Classification Pipeline
 
-End-to-end supervised computer vision project built in PyTorch and scikit-learn to detect cancerous tissue and classify colon cell phenotypes across unseen patients (`CRCHistoPhenotypes` dataset, RMIT *Computational Machine Learning*).
+End-to-end supervised computer vision project built in PyTorch and scikit-learn to detect cancerous tissue and classify colon cell phenotypes across unseen patients (`CRCHistoPhenotypes` dataset).
 
 ## Dataset & Leakage Prevention
 - **Binary Task (`isCancerous`):** 20,280 `27x27` RGB tissue patches across 98 patients.
-- **Multi-Class Task (`cellType`):** 9,890 `27x27` RGB tissue patches across 4 imbalanced cell classes (`60` patients).
+- **Multi-Class Task (`cellType`):** 9,890 `27x27` RGB tissue patches across 4 imbalanced cell classes (60 patients).
 - **Splitting Strategy:** Patient-level `GroupShuffleSplit` (`60%` train / `20%` validation / `20%` test) to guarantee patches from the same patient never cross train/eval splits.
 
 ## Modeling & Benchmarks
@@ -20,5 +20,5 @@ Evaluated classical ML and deep learning baselines on validation and held-out un
 | `cellType` (4-class) | **0.6414** | **70.58%** |
 
 ## Contents
-- `A3_notebook.ipynb` — Full data pipeline, preprocessing, training, and evaluation notebook
-- `A3_report.pdf` — Technical report analyzing experimental methodology, class imbalance trade-offs, and error modes
+- `colon_histopathology_classification.ipynb` — Full data pipeline, preprocessing, training, and evaluation notebook
+- `colon_histopathology_report.pdf` — Technical report analyzing experimental methodology, class imbalance trade-offs, and error modes
