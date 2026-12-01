@@ -1,0 +1,60 @@
+# Secrets & credentials
+.env
+.env.*
+*.env
+*firebase*.json
+*serviceAccountKey*.json
+**/credentials.txt
+**/data.txt
+logincheck.php
+config.php
+process.php
+screenshot.php
+
+# Video recordings & large media
+*.mp4
+*.mov
+*.avi
+*.mkv
+Video demo.zip
+vid demo.zip
+Video Demonstration.zip
+
+# Raw forensic dumps, packet captures & archives
+*.001
+*.img
+*.raw
+*.mem
+*.pcap
+*.pcapng
+*.7z
+*.zip
+*.rar
+
+# Raw university export & local legacy folders (kept locally on disk only)
+rmit_all_submission/
+Assignmet_1/
+Assignment_2/
+Assignment_3/
+A3_s4083503/
+s4083503_A1/
+s4083503_Assignment_2/
+group_dev_roadrego/
+
+# Superseded old resume drafts
+kpsummer.pdf
+Karan_Patel_Resume.pdf
+karan patel_Resume.pdf
+
+# Build, dependency & OS caches
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+node_modules/
+.next/
+tsconfig.tsbuildinfo
+target/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Colors */
+  --bg-base: #f5f3fb;
+  --bg-surface: rgba(255, 255, 255, 0.7);
+  --text-primary: #2d1b69;
+  --text-secondary: #6b7280;
+  --border-subtle: #e8e4f0;
+  
+  /* Gradients & Glows */
+  --accent-primary: #6848ff;
+  --accent-secondary: #4524cf;
+  --border-glow: rgba(109, 76, 255, 0.35);
+  
+  /* Status Colors */
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+
+  /* Typography */
+  --font-display: var(--font-sans), sans-serif;
+  --font-body: var(--font-sans), sans-serif;
+
+  /* Sidebar */
+  --sidebar-bg: #f5f3fb;
+  --sidebar-border: #e8e4f0;
+  --sidebar-label: #7b5cff;
+  --sidebar-text: #6b7280;
+  --sidebar-hover-bg: #ffffff;
+  --sidebar-hover-text: #2d1b69;
+  --sidebar-active-bg: rgba(109, 76, 255, 0.1);
+  --sidebar-active-text: #6848ff;
+  --sidebar-active-border: rgba(109, 76, 255, 0.2);
+  --sidebar-divider: #e8e4f0;
+  --sidebar-help-bg: #ffffff;
+}
+
+.dark {
+  /* Core Colors */
+  --bg-base: #000000;
+  --bg-surface: rgba(15, 23, 42, 0.7);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-subtle: #1E293B;
+  
+  /* Gradients & Glows */
+  --accent-primary: #22C55E;
+  --accent-secondary: #15803d;
+  --border-glow: rgba(34, 197, 94, 0.4);
+  
+  /* Status Colors */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+
+  /* Sidebar */
+  --sidebar-bg: #000000;
+  --sidebar-border: #1E293B;
+  --sidebar-label: #475569;
+  --sidebar-text: #94A3B8;
+  --sidebar-hover-bg: #0F172A;
+  --sidebar-hover-text: #F8FAFC;
+  --sidebar-active-bg: rgba(34, 197, 94, 0.15);
+  --sidebar-active-text: #22C55E;
+  --sidebar-active-border: rgba(34, 197, 94, 0.3);
+  --sidebar-divider: #1E293B;
+  --sidebar-help-bg: #0F172A;
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mono, code, pre {
+  font-family: var(--font-mono, "Fira Code", monospace);
+}

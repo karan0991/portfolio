@@ -1,0 +1,308 @@
+.page {
+  composes: page from "./sharedPage.module.css";
+  background: var(--bg-base);
+}
+
+.main {
+  composes: contentShell from "./sharedPage.module.css";
+}
+
+.ambient {
+  composes: ambientFeedback from "./sharedPage.module.css";
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.introCard {
+  composes: glassPanel from "./sharedPage.module.css";
+  padding: 32px 24px 24px;
+  background: var(--bg-surface);
+}
+
+.badge {
+  composes: badge from "./sharedPage.module.css";
+  margin-bottom: 18px;
+}
+
+.title {
+  composes: heading from "./sharedPage.module.css";
+  font-size: clamp(33px, 4.8vw, 54px);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+.text {
+  composes: bodyText from "./sharedPage.module.css";
+  margin: 16px 0 22px;
+  max-width: 46ch;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6f4eff 0%, #ff9ffc 100%);
+  flex-shrink: 0;
+}
+
+.infoBox {
+  border-radius: 22px;
+  border: 1px solid rgba(95, 60, 210, 0.14);
+  background: linear-gradient(
+    135deg,
+    rgba(97, 64, 216, 0.12),
+    rgba(255, 166, 218, 0.1)
+  );
+  padding: 18px;
+}
+
+.infoTitle {
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.infoText {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.formCard {
+  border-radius: 28px;
+  border: 1px solid rgba(95, 60, 210, 0.14);
+  box-shadow: 0 24px 58px rgba(35, 18, 92, 0.16);
+  background: var(--bg-surface);
+  overflow: hidden;
+  position: relative;
+}
+
+.formOverlay {
+  position: relative;
+  z-index: 1;
+  padding: 28px;
+  color: var(--text-primary);
+}
+
+.formTitle {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.14;
+}
+
+.formText {
+  margin: 0 0 22px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.formGrid {
+  display: grid;
+  gap: 18px;
+}
+
+.fieldBlock {
+  display: grid;
+  gap: 10px;
+}
+
+.fieldLabel {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.fieldInput {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 14px 16px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.2s ease;
+}
+
+.fieldInput:focus {
+  border-color: rgba(183, 161, 255, 0.88);
+  box-shadow: 0 0 0 3px rgba(183, 161, 255, 0.22);
+}
+
+.ratingGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ratingButton {
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.2s ease;
+}
+
+.ratingButton:hover {
+  transform: translateY(-1px);
+}
+
+.ratingButtonActive {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: linear-gradient(145deg, #6c4cff 0%, #4624cf 100%);
+}
+
+.commentInput {
+  min-height: 140px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.submitButton {
+  composes: buttonPrimary from "./sharedPage.module.css";
+  width: 100%;
+  font-size: 16px;
+}
+
+.submitButtonDisabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.message {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 14px 16px;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.6;
+}
+
+.wrapper {
+  display: flex;
+}
+
+.listItemText {
+  line-height: 1.5;
+}
+
+.liquidEtherOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.charCounterDisplay {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  text-align: right;
+}
+
+.messageBox {
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.messageBoxError {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+  border-left: 4px solid #dc2626;
+}
+
+.messageBoxSuccess {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+.wrapper {
+  display: flex;
+}
+
+.listItemText {
+  line-height: 1.5;
+}
+
+.liquidEtherOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.charCounterDisplay {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  text-align: right;
+}
+
+.messageBox {
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.messageBoxError {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+  border-left: 4px solid #dc2626;
+}
+
+.messageBoxSuccess {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .introCard,
+  .formOverlay {
+    padding: 24px;
+  }
+
+  .ratingGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

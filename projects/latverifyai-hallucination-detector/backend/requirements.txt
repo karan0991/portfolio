@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+spacy
+firebase-admin
+pytest
+python-dotenv
+httpx
+scikit-learn
+fpdf2
+stripe
+rapidfuzz

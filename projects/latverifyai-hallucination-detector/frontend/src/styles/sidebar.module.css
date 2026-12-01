@@ -1,0 +1,158 @@
+.sidebar {
+  width: 230px;
+  min-height: calc(100vh - 76px);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 12px 24px;
+  box-sizing: border-box;
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 76px);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+/* ── Nav ────────────────────────────────────────────────────────────────── */
+.navSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navLabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sidebar-label);
+  padding: 0 10px;
+  margin-bottom: 8px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--sidebar-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  position: relative;
+}
+
+.navItem:hover {
+  background: var(--sidebar-hover-bg);
+  color: var(--sidebar-hover-text);
+}
+
+.navItemActive {
+  background: var(--sidebar-active-bg);
+  border-color: var(--sidebar-active-border);
+  color: var(--sidebar-active-text);
+  box-shadow: 0 4px 16px rgba(120, 88, 255, 0.1);
+}
+
+.navItemActive::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 55%;
+  background: linear-gradient(180deg, #7b5cff, #a78bff);
+  border-radius: 0 3px 3px 0;
+}
+
+.navIcon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: opacity 0.15s;
+}
+
+.navItemActive .navIcon,
+.navItem:hover .navIcon {
+  opacity: 1;
+}
+
+/* ── Bottom ─────────────────────────────────────────────────────────────── */
+.bottomSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.divider {
+  height: 1px;
+  background: var(--sidebar-divider);
+  margin-bottom: 18px;
+}
+
+.helpCard {
+  background: var(--sidebar-help-bg);
+  border: 1px solid rgba(120, 88, 255, 0.13);
+  border-radius: 14px;
+  padding: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.helpCard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(120, 88, 255, 0.4), transparent);
+}
+
+.helpTitle {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c4b5fd;
+}
+
+.helpText {
+  margin: 0 0 12px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--sidebar-text);
+}
+
+.helpButton {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #7b5cff, #5b35e6);
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(120, 88, 255, 0.35);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.helpButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(120, 88, 255, 0.45);
+}
+
+.footer {
+  margin-top: 14px;
+  font-size: 10px;
+  color: rgba(100, 90, 145, 0.35);
+  text-align: center;
+  letter-spacing: 0.04em;
+}

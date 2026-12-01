@@ -1,0 +1,344 @@
+/* ── Pricing Page Styles (Unified Flat Theme) ─────────────────────────────────── */
+
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout {
+  display: flex;
+}
+
+.main {
+  flex: 1;
+  padding: 32px;
+  background-color: var(--bg-base);
+  min-height: 100vh;
+}
+
+/* ── Ambient Glow (Removed, keeping empty class if component uses it) ── */
+.ambient {
+  display: none;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────────── */
+
+.headerWrap {
+  text-align: center;
+  margin-bottom: 48px;
+  max-width: 900px;
+  margin: 0 auto 48px auto;
+}
+
+.pageTitle {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(123, 92, 255, 0.15);
+}
+
+.gradientText {
+  background: linear-gradient(90deg, #7b5cff, #9f7aea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #6b6b8d;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Tier Cards Grid ─────────────────────────────────────────────────────────── */
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+/* ── Individual Card ─────────────────────────────────────────────────────────── */
+
+.card {
+  background-color: var(--bg-surface);
+  border-radius: 20px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(93, 52, 168, 0.12);
+}
+
+/* ── Popular Card (Pro) ──────────────────────────────────────────────────────── */
+
+.cardPopular {
+  border: 2px solid #7b5cff;
+  box-shadow: 0 12px 30px rgba(123, 92, 255, 0.15);
+}
+
+/* ── Active Card ─────────────────────────────────────────────────────────────── */
+
+.cardActive {
+  border: 2px solid #16a34a;
+  box-shadow: 0 8px 24px rgba(22, 163, 74, 0.15);
+}
+
+/* ── Popular Badge ───────────────────────────────────────────────────────────── */
+
+.popularBadge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #7b5cff 0%, #5b35e6 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(123, 92, 255, 0.3);
+}
+
+/* ── Tier Name ───────────────────────────────────────────────────────────────── */
+
+.tierName {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+
+.tierDesc {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+/* ── Price ────────────────────────────────────────────────────────────────────── */
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.priceAmount {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.pricePeriod {
+  font-size: 15px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ── Feature List ────────────────────────────────────────────────────────────── */
+
+.featureList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.featureIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featureEnabled {
+  color: #16a34a;
+}
+
+.featureDisabled {
+  color: #d1d5db;
+}
+
+/* ── CTA Button ──────────────────────────────────────────────────────────────── */
+
+.ctaButton {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ctaDowngrade {
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid var(--border-subtle);
+}
+
+.ctaDowngrade:hover:not(:disabled) {
+  background: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.ctaUpgrade {
+  background: linear-gradient(90deg, #7b5cff 0%, #5b35e6 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(90, 59, 130, 0.2);
+}
+
+.ctaUpgrade:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(90, 59, 130, 0.3);
+  transform: translateY(-1px);
+}
+
+.ctaCurrent {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  cursor: default;
+}
+
+.ctaCurrent:hover {
+  transform: none;
+}
+
+/* ── Upgrading State ─────────────────────────────────────────────────────────── */
+
+.ctaButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Current Plan Badge ──────────────────────────────────────────────────────── */
+
+.currentBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border: 1px solid #bbf7d0;
+}
+
+/* ── Loading ─────────────────────────────────────────────────────────────────── */
+
+.loadingWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  gap: 16px;
+}
+
+.spinner {
+  border: 3px solid var(--border-subtle);
+  border-top: 3px solid #7b5cff;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ── Error ────────────────────────────────────────────────────────────────────── */
+
+.errorBox {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Success Toast ───────────────────────────────────────────────────────────── */
+
+.successToast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #16a34a;
+  color: var(--text-primary);
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  animation: slideIn 0.4s ease, fadeOut 0.4s ease 2.5s forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+}

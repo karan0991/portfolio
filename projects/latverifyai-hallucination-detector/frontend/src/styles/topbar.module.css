@@ -1,0 +1,214 @@
+.topbar {
+  height: 76px;
+  background: rgba(8, 8, 20, 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(120, 88, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 1px 0 rgba(120, 88, 255, 0.08), 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Brand left ─────────────────────────────────────────────────────────── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(120, 88, 255, 0.1);
+  border: 1px solid rgba(120, 88, 255, 0.22);
+  box-shadow: 0 0 16px rgba(120, 88, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brandName {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, #c4b5fd 0%, #7b5cff 60%, #a78bff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.brandTagline {
+  font-size: 9px;
+  color: rgba(140, 130, 180, 0.4);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Status pill */
+.statusPill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-left: 8px;
+  transition: background 0.4s, border-color 0.4s, color 0.4s;
+}
+
+.statusPillOnline {
+  background: rgba(34, 197, 94, 0.07);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: rgba(74, 222, 128, 0.8);
+}
+
+.statusPillOffline {
+  background: rgba(239, 68, 68, 0.07);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: rgba(248, 113, 113, 0.85);
+}
+
+.statusPillChecking {
+  background: rgba(120, 88, 255, 0.06);
+  border: 1px solid rgba(120, 88, 255, 0.18);
+  color: rgba(167, 139, 255, 0.6);
+}
+
+.statusDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.statusDotOnline  { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+.statusDotOffline { background: #f87171; box-shadow: 0 0 6px #f87171; }
+.statusDotChecking { background: #a78bff; box-shadow: 0 0 6px #a78bff; animation: none; opacity: 0.5; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+/* ── User right ─────────────────────────────────────────────────────────── */
+.userArea {
+  position: relative;
+}
+
+.userButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(120, 88, 255, 0.06);
+  border: 1px solid rgba(120, 88, 255, 0.15);
+  cursor: pointer;
+  padding: 6px 12px 6px 6px;
+  border-radius: 12px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.userButton:hover {
+  background: rgba(120, 88, 255, 0.12);
+  border-color: rgba(120, 88, 255, 0.3);
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b5cff, #5b35e6);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  box-shadow: 0 0 0 2px rgba(120, 88, 255, 0.35), 0 0 12px rgba(120, 88, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.userName {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c4b5fd;
+}
+
+.chevron {
+  font-size: 9px;
+  color: rgba(140, 130, 180, 0.35);
+}
+
+/* ── Dropdown ───────────────────────────────────────────────────────────── */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 168px;
+  background: rgba(14, 14, 32, 0.98);
+  border: 1px solid rgba(120, 88, 255, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(120, 88, 255, 0.05);
+  overflow: hidden;
+  z-index: 1000;
+  backdrop-filter: blur(20px);
+}
+
+.dropdownItem {
+  width: 100%;
+  padding: 11px 16px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  color: #c4b5fd;
+  transition: background 0.15s;
+  display: block;
+}
+
+.dropdownItem:hover {
+  background: rgba(120, 88, 255, 0.1);
+}
+
+.dropdownItemDanger {
+  width: 100%;
+  padding: 11px 16px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(120, 88, 255, 0.1);
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  color: #f87171;
+  transition: background 0.15s;
+  display: block;
+}
+
+.dropdownItemDanger:hover {
+  background: rgba(239, 68, 68, 0.08);
+}

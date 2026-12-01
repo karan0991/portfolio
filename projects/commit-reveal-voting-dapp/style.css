@@ -1,0 +1,370 @@
+/* Base reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page layout */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+  padding: 20px;
+  max-width: 1050px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Header bar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2c3e50;
+  color: white;
+  padding: 16px 24px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 1.4em;
+}
+
+/* Connect wallet button */
+header button {
+  background-color: #e67e22;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+header button:hover {
+  background-color: #d35400;
+}
+
+/* Section card styling */
+section {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Section headings */
+section h2 {
+  font-size: 1.25em;
+  color: #2c3e50;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #ecf0f1;
+  padding-bottom: 6px;
+}
+
+section h3 {
+  font-size: 1.05em;
+  color: #34495e;
+  margin-bottom: 8px;
+}
+
+/* Wallet info text */
+#walletInfo p {
+  margin: 5px 0;
+  font-size: 0.95em;
+}
+
+/* Role indicator colours */
+.role-admin {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.role-participant {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+/* Phase badge colour coding:
+   Phase 0 = Setup (Grey)
+   Phase 1 = Commit/Voting (Green)
+   Phase 2 = Reveal/Validation (Orange)
+   Phase 3 = Finalized (Blue)
+*/
+.phase-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.phase-0 {
+  background-color: #7f8c8d;
+}
+.phase-1 {
+  background-color: #27ae60;
+}
+.phase-2 {
+  background-color: #e67e22;
+}
+.phase-3 {
+  background-color: #2980b9;
+}
+
+/* Action group card */
+.action-group {
+  border: 1px solid #e1e8ed;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  background-color: #fafbfc;
+}
+
+/* Warning messages next to restricted actions */
+.warning {
+  display: block;
+  color: #d35400;
+  font-size: 0.9em;
+  font-weight: bold;
+  margin-bottom: 8px;
+  min-height: 8px;
+}
+
+/* Form input layout */
+.input-row {
+  margin: 8px 0;
+}
+
+.input-row label {
+  display: inline-block;
+  min-width: 200px;
+  font-size: 0.95em;
+  font-weight: bold;
+  color: #444;
+}
+
+/* Text input fields */
+input[type='text'] {
+  padding: 8px 12px;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-size: 0.95em;
+  margin: 4px 0;
+  width: calc(100% - 220px);
+  max-width: 550px;
+}
+
+input[type='text']:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 4px rgba(52, 152, 219, 0.3);
+}
+
+/* Read-only monospace fields */
+.readonly-box {
+  background-color: #eef2f5;
+  border: 1px dashed #95a5a6;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+  padding: 8px 12px;
+  border-radius: 4px;
+  word-break: break-all;
+  margin: 6px 0;
+  color: #2c3e50;
+}
+
+/* Button styling */
+button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 4px;
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px 6px 4px 0;
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+button.btn-secondary {
+  background-color: #7f8c8d;
+}
+
+button.btn-secondary:hover {
+  background-color: #636e72;
+}
+
+button.btn-danger {
+  background-color: #e74c3c;
+}
+
+button.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+button.btn-success {
+  background-color: #27ae60;
+}
+
+button.btn-success:hover {
+  background-color: #219653;
+}
+
+.button-row {
+  margin: 10px 0 6px 0;
+}
+
+/* Option selections */
+#voteOptionsContainer label,
+#revealOptionsContainer label {
+  display: block;
+  padding: 7px 0;
+  font-size: 0.95em;
+  cursor: pointer;
+}
+
+#voteOptionsContainer input[type='radio'],
+#revealOptionsContainer input[type='radio'] {
+  margin-right: 10px;
+}
+
+/* Statistics bar */
+.stats-bar {
+  display: flex;
+  gap: 15px;
+  margin: 12px 0;
+}
+
+.stat-pill {
+  flex: 1;
+  background-color: #ecf0f1;
+  padding: 10px 14px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.stat-pill strong {
+  display: block;
+  font-size: 1.3em;
+  color: #2c3e50;
+}
+
+.stat-pill span {
+  font-size: 0.85em;
+  color: #7f8c8d;
+}
+
+/* Results table */
+#resultsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+
+#resultsTable th,
+#resultsTable td {
+  border: 1px solid #ddd;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+#resultsTable th {
+  background-color: #2c3e50;
+  color: white;
+}
+
+#resultsTable tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Winner display */
+#winnerDisplay {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 1.1em;
+}
+
+#winnerDisplay:not(:empty) {
+  background-color: #fef9e7;
+  border: 1px solid #f1c40f;
+  color: #7d6608;
+}
+
+/* Lists */
+#optionsList {
+  padding-left: 24px;
+  margin-top: 6px;
+}
+
+#optionsList li {
+  padding: 3px 0;
+}
+
+#registeredListDisplay,
+#voterStatusDisplay {
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+#registeredListDisplay ul {
+  padding-left: 20px;
+  margin-top: 4px;
+}
+
+#registeredListDisplay li {
+  padding: 2px 0;
+  font-family: monospace;
+}
+
+/* Transaction status bar */
+#statusSection {
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  background-color: white;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 0;
+  border-top: 2px solid #3498db;
+}
+
+#statusMsg {
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  min-height: 20px;
+  word-break: break-all;
+  font-family: monospace;
+}
+
+/* Status message types */
+.status-success {
+  background-color: #d5f5e3;
+  color: #1e8449;
+  border: 1px solid #27ae60;
+}
+
+.status-error {
+  background-color: #fadbd8;
+  color: #c0392b;
+  border: 1px solid #e74c3c;
+}
+
+.status-info {
+  background-color: #d6eaf8;
+  color: #2471a3;
+  border: 1px solid #3498db;
+}

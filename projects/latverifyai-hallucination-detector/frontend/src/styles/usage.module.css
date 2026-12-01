@@ -1,0 +1,506 @@
+/* ── Usage Analytics Styles (Unified Flat Theme) ─────────────────────────────────── */
+
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout {
+  display: flex;
+}
+
+.main {
+  flex: 1;
+  padding: 32px;
+  background-color: var(--bg-base);
+  min-height: 100vh;
+}
+
+/* ── Ambient Glow (Removed, keeping empty class if component uses it) ── */
+.ambient {
+  display: none;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────────── */
+
+.headerWrap {
+  text-align: center;
+  margin-bottom: 48px;
+  max-width: 900px;
+  margin: 0 auto 48px auto;
+}
+
+.pageTitle {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(123, 92, 255, 0.15);
+}
+
+.gradientText {
+  background: linear-gradient(90deg, #7b5cff, #9f7aea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #6b6b8d;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Dashboard Grid ─────────────────────────────────────────────────────────── */
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Glass Card (now renamed/styled as flat panel) ───────────────────────────── */
+
+.glassCard {
+  background-color: var(--bg-surface);
+  border-radius: 20px;
+  padding: 32px 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e7def6;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 24px;
+}
+
+/* ── Donut Chart ──────────────────────────────────────────────────────────────── */
+
+.donutWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex: 1;
+}
+
+.donutSvgContainer {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donutSvg {
+  transform: rotate(-90deg);
+}
+
+.donutTrack {
+  fill: transparent;
+  stroke: #f3f4f6;
+  stroke-width: 14;
+}
+
+.donutFill {
+  fill: transparent;
+  stroke: url(#donutGradient);
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease-in-out;
+}
+
+.donutCenter {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donutPercentage {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.donutLabel {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.donutLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.legendColor {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  margin-right: 12px;
+}
+
+.legendValue {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ── Plan Info & Upgrades ────────────────────────────────────────────────────── */
+
+.planInfoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.planTierBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badgeFree {
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid var(--border-subtle);
+}
+
+.badgePro {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.badgeEnterprise {
+  background: #fefce8;
+  color: #a16207;
+  border: 1px solid #fef08a;
+}
+
+.planLimitsList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.planLimitItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.limitCheck {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.limitValue {
+  font-family: monospace;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.upgradeBanner {
+  background: #f8f5ff;
+  border: 1px solid #e7def6;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: auto;
+}
+
+.upgradeTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #5b35e6;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.upgradeText {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.upgradeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(90deg, #7b5cff 0%, #5b35e6 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.upgradeBtn:hover:not(:disabled) {
+  box-shadow: 0 4px 14px rgba(90, 59, 130, 0.2);
+}
+
+.upgradeBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ── Bar Chart ───────────────────────────────────────────────────────────────── */
+
+.barChartContainer {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  margin-top: 10px;
+}
+
+.gridLine {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 4;
+}
+
+.axisText {
+  fill: #9ca3af;
+  font-size: 11px;
+  font-family: inherit;
+}
+
+.barRect {
+  fill: url(#barGradient);
+  transition: opacity 0.2s ease;
+}
+
+.barHoverTrigger {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.barHoverTrigger:hover + .barRect,
+.barHoverTrigger:hover ~ g .barRect {
+  opacity: 0.8;
+}
+
+.tooltip {
+  position: absolute;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 8px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  transform: translateY(-100%);
+  margin-top: -10px;
+}
+
+.tooltipDate {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.tooltipValue {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ── Quick Stats Grid ────────────────────────────────────────────────────────── */
+
+.statsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.statCard {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.statHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.statIconContainer {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconPrimary {
+  background: #f8f5ff;
+  color: #7b5cff;
+}
+
+.iconSecondary {
+  background: #f0fdfa;
+  color: #0d9488;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: #4b5563;
+  font-weight: 600;
+}
+
+.statSubtext {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 12px 0 0;
+  line-height: 1.4;
+}
+
+/* ── Loader & Toasts ─────────────────────────────────────────────────────────── */
+
+.loadingWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: var(--text-secondary);
+  gap: 16px;
+}
+
+.loader {
+  border: 3px solid var(--border-subtle);
+  border-top: 3px solid #7b5cff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.errorBox {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #16a34a;
+  color: var(--text-primary);
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1200px) {
+  .donutWrapper {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboardGrid {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .statsGrid {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 640px) {
+  .statsGrid {
+    flex-direction: column;
+  }
+}

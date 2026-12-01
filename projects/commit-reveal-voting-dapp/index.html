@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commit-Reveal Voting Platform - s4083503</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Local Web3.js library -->
+    <script src="web3.min.js"></script>
+    <!-- Frontend script -->
+    <script src="app.js"></script>
+  </head>
+  <body>
+    <!-- Top header with title and connect wallet button -->
+    <header>
+      <h1>Commit-Reveal Blockchain Voting</h1>
+      <button onclick="connectWallet()">Connect Wallet</button>
+    </header>
+
+    <!-- Connected wallet and network info -->
+    <section id="walletInfo">
+      <h2>Wallet Information</h2>
+      <p>
+        <strong>Connected Address:</strong>
+        <span id="walletAddress">Not connected</span>
+      </p>
+      <p><strong>Network:</strong> <span id="networkName">—</span></p>
+      <p><strong>Balance:</strong> <span id="walletBalance">—</span> ETH</p>
+      <p><strong>Detected Role:</strong> <span id="userRole">—</span></p>
+    </section>
+
+    <!-- Current election round status -->
+    <section id="sessionInfo">
+      <h2>Election Session Information</h2>
+      <p>
+        <strong>Current Phase:</strong>
+        <span id="currentPhase" class="phase-badge phase-0">—</span>
+      </p>
+      <p><strong>Election ID:</strong> <span id="electionIdDisplay">—</span></p>
+      <p><strong>Topic:</strong> <span id="votingTopic">—</span></p>
+
+      <div>
+        <h3>Candidate / Voting Options</h3>
+        <ol id="optionsList">
+          <li>No options defined yet.</li>
+        </ol>
+      </div>
+
+      <!-- Quick summary stats -->
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <strong id="statRegistered">0</strong>
+          <span>Registered Voters</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statCommitted">0</strong>
+          <span>Committed Votes</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statRevealed">0</strong>
+          <span>Revealed & Counted</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin controls (creating elections, managing voters, changing phases) -->
+    <section id="adminPanel">
+      <h2>Admin Actions</h2>
+
+      <!-- 1. Create election -->
+      <div class="action-group">
+        <h3>1. Create New Election</h3>
+        <span class="warning" id="warnCreate"></span>
+        <div class="input-row">
+          <label for="inputTopic">Topic:</label>
+          <input
+            type="text"
+            id="inputTopic"
+            placeholder="e.g. Student Council President 2026"
+          />
+        </div>
+        <div class="input-row">
+          <label for="inputOptions">Options (comma-separated):</label>
+          <input
+            type="text"
+            id="inputOptions"
+            placeholder="e.g. Alice, Bob, Charlie"
+          />
+        </div>
+        <div class="button-row">
+          <button onclick="createElection()">Create Election</button>
+        </div>
+      </div>
+
+      <!-- 2. Voter eligibility management -->
+      <div class="action-group">
+        <h3>2. Voter Eligibility Management (Whitelist)</h3>
+        <span class="warning" id="warnEligibility"></span>
+        <div class="input-row">
+          <label for="inputVoterAddress">Voter Address:</label>
+          <input
+            type="text"
+            id="inputVoterAddress"
+            placeholder="0x..."
+          />
+        </div>
+        <div class="button-row">
+          <button onclick="registerVoter()" class="btn-success">Register Voter</button>
+          <button onclick="removeVoter()" class="btn-danger">Remove Voter</button>
+          <button onclick="loadRegisteredList()" class="btn-secondary">View Registered List</button>
+          <button onclick="checkVoterStatusAdmin()" class="btn-secondary">Check Voter Status</button>
+        </div>
+        <div id="registeredListDisplay"></div>
+        <div id="voterStatusDisplay"></div>
+      </div>
+
+      <!-- 3. Move election through its phases -->
+      <div class="action-group">
+        <h3>3. Election Flow & Phase Controls</h3>
+        <span class="warning" id="warnFlow"></span>
+        <div class="button-row">
+          <button onclick="startElection()" class="btn-success">Start Election (Open Commit Phase)</button>
+          <button onclick="endVoting()" class="btn-secondary">End Voting (Open Reveal Phase)</button>
+          <button onclick="tallyResults()">Tally & Finalize Results</button>
+          <button onclick="resetElection()" class="btn-danger">Reset Election</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voter actions panel (Commit and Reveal) -->
+    <section id="voterPanel">
+      <h2>Voter Actions</h2>
+
+      <!-- Check voter's own status -->
+      <div class="action-group">
+        <h3>My Participation Status</h3>
+        <p><strong>Eligibility:</strong> <span id="myEligibilityStatus">—</span></p>
+        <p><strong>Commitment Submitted:</strong> <span id="myCommitStatus">—</span></p>
+        <p><strong>Vote Revealed:</strong> <span id="myRevealStatus">—</span></p>
+        <div class="button-row">
+          <button onclick="checkMyStatus()" class="btn-secondary">Refresh My Status</button>
+        </div>
+      </div>
+
+      <!-- Phase 1: Submit commitment hash -->
+      <div class="action-group">
+        <h3>Phase 1: Commit Vote (Privacy-Preserved Submission)</h3>
+        <span class="warning" id="warnCommit"></span>
+        <p style="font-size: 0.9em; color: #555; margin-bottom: 8px;">
+          Your choice is combined with a secret salt and hashed with <code>keccak256</code>.
+          Only the cryptographic commitment hash is sent on-chain. Your vote choice remains completely secret.
+        </p>
+
+        <div id="voteOptionsContainer">
+          <p>No voting options available. Connect wallet and wait for an active election.</p>
+        </div>
+
+        <div class="input-row">
+          <label for="inputSalt">Secret Salt:</label>
+          <input
+            type="text"
+            id="inputSalt"
+            placeholder="Click 'Generate Salt' or type a secret"
+          />
+          <button type="button" onclick="generateRandomSalt()" class="btn-secondary">Generate Salt</button>
+          <button type="button" onclick="copySaltToClipboard()" class="btn-secondary">Copy Salt</button>
+        </div>
+
+        <p><strong>Computed Commitment Hash:</strong></p>
+        <div id="computedHashDisplay" class="readonly-box">
+          Select an option and enter a salt to preview hash
+        </div>
+
+        <div class="button-row">
+          <button onclick="commitVote()" class="btn-success">Submit Vote Commitment</button>
+        </div>
+      </div>
+
+      <!-- Phase 2: Reveal original choice and secret salt -->
+      <div class="action-group">
+        <h3>Phase 2: Reveal Vote (Validation & Tallying)</h3>
+        <span class="warning" id="warnReveal"></span>
+        <p style="font-size: 0.9em; color: #555; margin-bottom: 8px;">
+          After voting ends, submit your original choice and secret salt. The smart contract
+          re-computes the hash on-chain, validates it against your stored commitment, and counts your vote.
+        </p>
+
+        <div id="revealOptionsContainer">
+          <p>Select your original vote choice:</p>
+        </div>
+
+        <div class="input-row">
+          <label for="revealSalt">Original Secret Salt:</label>
+          <input
+            type="text"
+            id="revealSalt"
+            placeholder="Enter the secret salt you used when committing"
+          />
+          <button type="button" onclick="autoFillSavedSalt()" class="btn-secondary">Auto-fill Saved Salt</button>
+        </div>
+
+        <div class="button-row">
+          <button onclick="revealVote()" class="btn-success">Reveal & Validate Vote</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results display -->
+    <section id="resultsPanel">
+      <h2>Election Results & Verification</h2>
+      <span class="warning" id="warnResults"></span>
+      <div class="button-row">
+        <button onclick="loadResults()">View Final Results</button>
+      </div>
+
+      <div id="resultsDisplay">
+        <table id="resultsTable" style="display: none">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Verified Vote Count</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+        <div id="winnerDisplay"></div>
+      </div>
+    </section>
+
+    <!-- Feedback and transaction status bar -->
+    <section id="statusSection">
+      <strong>Transaction / System Status:</strong>
+      <div id="statusMsg" class="status-info">Ready. Please connect MetaMask to begin.</div>
+    </section>
+  </body>
+</html>

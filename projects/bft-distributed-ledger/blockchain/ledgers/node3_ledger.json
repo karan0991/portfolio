@@ -1,0 +1,18 @@
+[
+  {
+    "item_id": "001",
+    "qty": 12,
+    "price": 12.0,
+    "location": "D",
+    "timestamp": "2026-05-15T20:44:12.579142",
+    "origin_node_id": "node1"
+  },
+  {
+    "item_id": "002",
+    "qty": 12,
+    "price": 12.0,
+    "location": "A",
+    "timestamp": "2026-05-15T20:44:23.633345",
+    "origin_node_id": "node2"
+  }
+]

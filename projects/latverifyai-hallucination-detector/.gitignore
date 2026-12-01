@@ -1,0 +1,36 @@
+# Environment / secrets
+.env
+.env.local
+*.env
+
+# Firebase service account keys
+*serviceAccountKey.json
+*firebase*.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Node
+node_modules/
+.next/
+frontend/.next/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+graphify-out/
+.agent
+.graphifyignore
+backend/env/
+backend/__pycache__/
+frontend/node_modules/
+.env
+.env.local
